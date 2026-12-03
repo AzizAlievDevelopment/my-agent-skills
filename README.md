@@ -21,6 +21,8 @@ Take `general` for every project and add the folders matching its stack.
 | general | [`pull-request`](skills/general/pull-request/SKILL.md) | Pull request title and description in Russian |
 | general | [`docker`](skills/general/docker/SKILL.md) | Dockerfile and `.dockerignore` rules |
 | general | [`docker-compose`](skills/general/docker-compose/SKILL.md) | Compose file rules and commands |
+| general | [`readme`](skills/general/readme/SKILL.md) | Project README in Russian |
+| general | [`env-config`](skills/general/env-config/SKILL.md) | Environment variables, `.env` files and secrets |
 
 ## Add skills to a project (recommended for teams)
 
@@ -91,6 +93,8 @@ Before creating a git branch, read and follow `.agents/skills/git-branch/SKILL.m
 Before opening a pull request, read and follow `.agents/skills/pull-request/SKILL.md`.
 Before changing a Dockerfile, read and follow `.agents/skills/docker/SKILL.md`.
 Before changing a compose file, read and follow `.agents/skills/docker-compose/SKILL.md`.
+Before writing or updating a README, read and follow `.agents/skills/readme/SKILL.md`.
+Before changing environment variables or secrets, read and follow `.agents/skills/env-config/SKILL.md`.
 ```
 
 ## Personal install (all your projects)
