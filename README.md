@@ -2,24 +2,38 @@
 
 A collection of skills in the open [Agent Skills](https://agentskills.io) format: a folder with a `SKILL.md` file. They are not tied to one assistant and work with any agent that supports the format.
 
+## Structure
+
+```
+skills/
+├── general/        # for any project
+└── <technology>/   # for one stack, e.g. dotnet, python (added when needed)
+```
+
+Take `general` for every project and add the folders matching its stack.
+
 ## Available skills
 
-| Skill | Description |
-|-------|-------------|
-| [`git-commit`](git-commit/SKILL.md) | Short, clear commit messages in Russian, with no mention of AI tools |
+| Category | Skill | Description |
+|----------|-------|-------------|
+| general | [`git-commit`](skills/general/git-commit/SKILL.md) | Short, clear commit messages in Russian, with no mention of AI tools |
+| general | [`git-branch`](skills/general/git-branch/SKILL.md) | Branch naming and creation |
+| general | [`pull-request`](skills/general/pull-request/SKILL.md) | Pull request title and description in Russian |
 
-## Add a skill to a project (recommended for teams)
+## Add skills to a project (recommended for teams)
 
-Put the skill in `.agents/skills/` at the project root and commit it, so everyone gets it with the repository.
+Put skills in `.agents/skills/` at the project root and commit them, so everyone gets them with the repository.
 
-Run these from your project root.
+Categories exist only in this repository. In a project each skill goes directly into `.agents/skills/<name>/`.
+
+Run these from your project root. They copy all general skills.
 
 **bash**
 
 ```bash
 git clone https://github.com/AzizAlievDevelopment/my-agent-skills.git ~/my-agent-skills
 mkdir -p .agents/skills
-cp -r ~/my-agent-skills/git-commit .agents/skills/
+cp -r ~/my-agent-skills/skills/general/* .agents/skills/
 ```
 
 **PowerShell**
@@ -27,8 +41,10 @@ cp -r ~/my-agent-skills/git-commit .agents/skills/
 ```powershell
 git clone https://github.com/AzizAlievDevelopment/my-agent-skills.git "$HOME\my-agent-skills"
 New-Item -ItemType Directory -Force .agents\skills
-Copy-Item -Recurse "$HOME\my-agent-skills\git-commit" .agents\skills\
+Copy-Item -Recurse "$HOME\my-agent-skills\skills\general\*" .agents\skills\
 ```
+
+To take a single skill, copy its folder instead, for example `skills/general/git-commit`.
 
 **Or with the [skills CLI](https://github.com/vercel-labs/skills)** (needs Node.js), which asks which agents to install for:
 
@@ -65,15 +81,17 @@ With copies, remember to update both folders.
 
 ## Agents without skills support
 
-Add a line to the instruction file your agent reads (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md` or `.github/copilot-instructions.md`):
+Add lines to the instruction file your agent reads (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md` or `.github/copilot-instructions.md`):
 
 ```markdown
 Before creating a git commit, read and follow `.agents/skills/git-commit/SKILL.md`.
+Before creating a git branch, read and follow `.agents/skills/git-branch/SKILL.md`.
+Before opening a pull request, read and follow `.agents/skills/pull-request/SKILL.md`.
 ```
 
 ## Personal install (all your projects)
 
-Copy the skill folder into your agent's global skills directory:
+Copy the skill folders from `skills/general/` into your agent's global skills directory:
 
 | Agent | Directory |
 |-------|-----------|
@@ -97,6 +115,8 @@ In Claude Code you can also call it directly with `/git-commit`.
 
 ## Adding a new skill
 
+Create it in `skills/<category>/<name>/`:
+
 ```
 my-skill/
 ├── SKILL.md       # required
@@ -118,6 +138,7 @@ Instructions for the agent.
 ```
 
 - `name` must match the folder name: lowercase letters, digits and hyphens.
+- Names must be unique across categories, because projects keep skills in one flat folder. For stack skills use a prefix, e.g. `dotnet-tests`.
 - `description` is what the agent uses to decide when to load the skill, so say when to use it.
 - Keep instructions short and avoid features specific to one agent.
 - Add the skill to the table above.
