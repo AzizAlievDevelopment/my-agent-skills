@@ -19,6 +19,8 @@ Take `general` for every project and add the folders matching its stack.
 | general | [`git-commit`](skills/general/git-commit/SKILL.md) | Short, clear commit messages in Russian, with no mention of AI tools |
 | general | [`git-branch`](skills/general/git-branch/SKILL.md) | Branch naming and creation |
 | general | [`pull-request`](skills/general/pull-request/SKILL.md) | Pull request title and description in Russian |
+| general | [`docker`](skills/general/docker/SKILL.md) | Dockerfile and `.dockerignore` rules |
+| general | [`docker-compose`](skills/general/docker-compose/SKILL.md) | Compose file rules and commands |
 
 ## Add skills to a project (recommended for teams)
 
@@ -87,6 +89,8 @@ Add lines to the instruction file your agent reads (`AGENTS.md`, `CLAUDE.md`, `G
 Before creating a git commit, read and follow `.agents/skills/git-commit/SKILL.md`.
 Before creating a git branch, read and follow `.agents/skills/git-branch/SKILL.md`.
 Before opening a pull request, read and follow `.agents/skills/pull-request/SKILL.md`.
+Before changing a Dockerfile, read and follow `.agents/skills/docker/SKILL.md`.
+Before changing a compose file, read and follow `.agents/skills/docker-compose/SKILL.md`.
 ```
 
 ## Personal install (all your projects)
