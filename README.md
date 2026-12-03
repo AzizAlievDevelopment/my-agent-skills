@@ -17,7 +17,7 @@ Run these from your project root.
 **bash**
 
 ```bash
-git clone <repo-url> ~/my-agent-skills
+git clone https://github.com/AzizAlievDevelopment/my-agent-skills.git ~/my-agent-skills
 mkdir -p .agents/skills
 cp -r ~/my-agent-skills/git-commit .agents/skills/
 ```
@@ -25,7 +25,7 @@ cp -r ~/my-agent-skills/git-commit .agents/skills/
 **PowerShell**
 
 ```powershell
-git clone <repo-url> "$HOME\my-agent-skills"
+git clone https://github.com/AzizAlievDevelopment/my-agent-skills.git "$HOME\my-agent-skills"
 New-Item -ItemType Directory -Force .agents\skills
 Copy-Item -Recurse "$HOME\my-agent-skills\git-commit" .agents\skills\
 ```
@@ -33,7 +33,7 @@ Copy-Item -Recurse "$HOME\my-agent-skills\git-commit" .agents\skills\
 **Or with the [skills CLI](https://github.com/vercel-labs/skills)** (needs Node.js), which asks which agents to install for:
 
 ```bash
-npx skills add <repo-url>
+npx skills add https://github.com/AzizAlievDevelopment/my-agent-skills.git
 ```
 
 ### Claude Code
