@@ -7,7 +7,8 @@ A collection of skills in the open [Agent Skills](https://agentskills.io) format
 ```
 skills/
 ├── general/        # for any project
-└── <technology>/   # for one stack, e.g. dotnet, python (added when needed)
+├── dotnet/         # .NET Clean Architecture projects
+└── <technology>/   # other stacks, added when needed
 ```
 
 Take `general` for every project and add the folders matching its stack.
@@ -23,6 +24,10 @@ Take `general` for every project and add the folders matching its stack.
 | general | [`docker-compose`](skills/general/docker-compose/SKILL.md) | Compose file rules and commands |
 | general | [`readme`](skills/general/readme/SKILL.md) | Project README in Russian |
 | general | [`env-config`](skills/general/env-config/SKILL.md) | Environment variables, `.env` files and secrets |
+| dotnet | [`dotnet-architecture`](skills/dotnet/dotnet-architecture/SKILL.md) | Layers, DI, abstractions and the `Result` pattern |
+| dotnet | [`dotnet-feature`](skills/dotnet/dotnet-feature/SKILL.md) | Adding a feature across all layers |
+| dotnet | [`dotnet-efcore`](skills/dotnet/dotnet-efcore/SKILL.md) | EF Core, PostgreSQL, repositories, Unit of Work, migrations |
+| dotnet | [`dotnet-api`](skills/dotnet/dotnet-api/SKILL.md) | Controllers, versioning, errors, Scalar, `.env` |
 
 ## Add skills to a project (recommended for teams)
 
@@ -46,6 +51,16 @@ cp -r ~/my-agent-skills/skills/general/* .agents/skills/
 git clone https://github.com/AzizAlievDevelopment/my-agent-skills.git "$HOME\my-agent-skills"
 New-Item -ItemType Directory -Force .agents\skills
 Copy-Item -Recurse "$HOME\my-agent-skills\skills\general\*" .agents\skills\
+```
+
+For a .NET project also copy the .NET skills:
+
+```bash
+cp -r ~/my-agent-skills/skills/dotnet/* .agents/skills/
+```
+
+```powershell
+Copy-Item -Recurse "$HOME\my-agent-skills\skills\dotnet\*" .agents\skills\
 ```
 
 To take a single skill, copy its folder instead, for example `skills/general/git-commit`.
@@ -95,6 +110,7 @@ Before changing a Dockerfile, read and follow `.agents/skills/docker/SKILL.md`.
 Before changing a compose file, read and follow `.agents/skills/docker-compose/SKILL.md`.
 Before writing or updating a README, read and follow `.agents/skills/readme/SKILL.md`.
 Before changing environment variables or secrets, read and follow `.agents/skills/env-config/SKILL.md`.
+In .NET projects, before changing code, read the relevant `.agents/skills/dotnet-*/SKILL.md`.
 ```
 
 ## Personal install (all your projects)
